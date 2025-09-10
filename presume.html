@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pinak Parmar — Personal Website</title>
+  <meta name="description" content="Personal single-page HTML5 portfolio & resume." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0f1724;
+      --card: #0b1220;
+      --muted: #94a3b8;
+      --accent: #7c3aed;
+      --glass: rgba(255,255,255,0.04);
+      --text: #e6eef8;
+      --glass-2: rgba(255,255,255,0.03);
+      --maxw: 1100px;
+      --radius: 16px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg, rgba(13,17,23,1) 0%, rgba(8,10,14,1) 100%);
+      color:var(--text);
+      line-height:1.45;
+      padding:40px 20px;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      gap:24px;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:var(--maxw);
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:calc(var(--radius) + 6px);
+      padding:28px;
+      box-shadow:0 10px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+      backdrop-filter: blur(6px) saturate(120%);
+    }
+
+    header{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:18px;
+    }
+
+    .brand{
+      display:flex;align-items:center;gap:14px;
+    }
+    .avatar{
+      width:64px;height:64px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,var(--accent),#3b82f6);
+      display:grid;place-items:center;font-weight:700;font-size:20px;color:white;
+      box-shadow:0 6px 18px rgba(124,58,237,0.18);
+    }
+    h1{margin:0;font-size:18px;letter-spacing:0.2px}
+    p.lead{margin:0;color:var(--muted);font-size:13px}
+
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-size:13px;padding:8px 12px;border-radius:10px}
+    nav a:hover{color:var(--text);background:var(--glass)}
+
+    main{display:grid;grid-template-columns: 1fr 360px;gap:22px}
+
+    /* left column */
+    .card{background:linear-gradient(180deg,var(--card), rgba(10,12,16,0.7));padding:20px;border-radius:12px}
+    .hero{display:flex;gap:18px;align-items:center}
+    .hero .intro{flex:1}
+    .job{color:var(--accent);font-weight:700;margin-bottom:8px}
+    h2{margin:0 0 10px 0}
+    .summary{color:var(--muted);margin-bottom:14px}
+
+    .buttons{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:var(--glass-2);color:var(--text);text-decoration:none;font-weight:600;font-size:14px}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+
+    section{margin-top:16px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+
+    .skills{display:flex;gap:8px;flex-wrap:wrap}
+    .skill{padding:8px 10px;background:rgba(255,255,255,0.02);border-radius:8px;font-size:13px;color:var(--muted)}
+
+    .projects{display:grid;gap:10px}
+    .project{padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.015));display:flex;justify-content:space-between;align-items:center}
+    .project .meta{display:flex;flex-direction:column}
+    .project .meta span{font-size:13px;color:var(--muted)}
+
+    /* right column */
+    aside .card{position:sticky;top:28px}
+    .contact-list{display:flex;flex-direction:column;gap:10px}
+    .contact-item{display:flex;gap:12px;align-items:center}
+    .contact-item svg{opacity:0.9}
+
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* small screens */
+    @media (max-width:920px){
+      main{grid-template-columns:1fr}
+      aside .card{position:static}
+    }
+
+    /* subtle animations */
+    .avatar, .card{transition:transform 300ms cubic-bezier(.2,.9,.3,1), box-shadow 300ms}
+    .avatar:hover{transform:translateY(-6px)}
+
+    /* theme toggle */
+    .theme-toggle{cursor:pointer;padding:8px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.02);color:var(--muted)}
+
+    /* print styles */
+    @media print{
+      body{padding:0;background:white;color:black}
+      .wrap{box-shadow:none;border-radius:0;padding:10px}
+      nav, .theme-toggle{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="top">
+    <header>
+      <div class="brand">
+        <div class="avatar">PV</div>
+        <div>
+          <h1>Pinak Parmar</h1>
+          <p class="lead">Designer & Frontend Developer — building delightful interfaces</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <nav>
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme-toggle" id="themeToggle">Toggle Theme</button>
+      </div>
+    </header>
+
+    <main>
+      <div>
+        <section class="card hero">
+          <div class="intro">
+            <div class="job">Hi — I'm Pinak Parmar</div>
+            <h2>Designing simple, useful, and accessible products.</h2>
+            <p class="summary">I craft experiences at the intersection of visual design and frontend development. I care about clarity, performance, and delightful micro-interactions.</p>
+            <div class="buttons">
+              <a class="btn" href="#contact">Get in touch</a>
+              <a class="btn secondary" href="resume.pdf" download>Download Resume</a>
+            </div>
+          </div>
+          <div style="min-width:120px;text-align:center">
+          </div>
+        </section>
+
+        <section id="about" class="card">
+          <h3 style="margin-top:0;margin-bottom:8px">About me</h3>
+          <p style="color:var(--muted);margin-top:0">I’m a product-focused designer and frontend developer who loves turning complex problems into clean, accessible interfaces. I work with teams to ship polished web experiences using modern React Js,HTML5, CSS3, and JavaScript.</p>
+
+          <div style="margin-top:12px" class="grid-2">
+            <div>
+              <h4 style="margin:0 0 8px 0">Skills</h4>
+              <div class="skills">
+                <span class="skill">HTML5</span>
+                <span class="skill">CSS3</span>
+                <span class="skill">JavaScript</span>
+                <span class="skill">React</span>
+                <span class="skill">Figma,Canva</span>
+                <span class="skill">Accessibility</span>
+              </div>
+            </div>
+            <div>
+              <h4 style="margin:0 0 8px 0">Experience</h4>
+              <p style="color:var(--muted);margin:0">6th M  onths building interfaces for startups and design agencies. I focus on performance, accessibility (WCAG), and shipping high-quality code.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="projects" class="card">
+          <h3 style="margin-top:0;margin-bottom:8px">Selected projects</h3>
+          <div class="projects">
+            <div class="project">
+              <div class="meta">
+                <strong>Fruit Shop</strong>
+                <span>Using Language:PHP,MYSQL,HTML,CSS</span>
+              </div>
+              
+            </div>
+            <div class="project">
+              <div class="meta">
+                <strong>Unique Watch</strong>
+                <span>Using Language:ASP.NET,MYSQL,HTML,CSS,</span>
+              </div>
+              
+            </div>
+            <div class="project">
+              <div class="meta">
+                <strong>To-Do App</strong>
+                <span>A simple productivity app with React.</span>
+              </div>
+              
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <aside>
+        <div class="card">
+          <h4 style="margin-top:0">Contact</h4>
+          <div class="contact-list">
+            <div class="contact-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+
+              <path d="M3 5a2 2 0 0 1 2-2h2l1 2h6l1-2h2a2 2 0 0 1 2 2v3l-7 4-7-4V5z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+
+              <div>
+                <strong>Email</strong><div style="color:var(--muted);font-size:13px">pinakparmar61@gmail.com</div></div></div>
+            <div class="contact-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 1 1-3.8-11.4L21 11.5z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+
+                <div>
+                <strong>📞Phone</strong><div style="color:var(--muted);font-size:13px">7990398333</div></div></div>
+            <div class="contact-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 1 1-3.8-11.4L21 11.5z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+
+                <path d="M22 4l-10 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+
+                <div>
+                  <strong>Location</strong>
+                  <div style="color:var(--muted);font-size:13px">Keshod,Junagad Distict </div>
+                </div>
+              </div>
+            <div class="contact-item">
+
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+
+                <path d="M7 10l5 5 5-5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+
+                <div>
+                  <strong>Social</strong>
+
+                  <div style="color:var(--muted);font-size:13px">@yourhandle — <a href="https://www.linkedin.com/in/pinak-parmar-63a4b6226?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" style="color:var(--muted);text-decoration:underline">LinkedIn</a>
+                  </div>
+                </div>
+              </div>
+          </div>
+
+          <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:14px 0">
+          <div style="display:flex;gap:10px;justify-content:space-between;align-items:center">
+
+            <div style="font-size:13px;color:var(--muted)">Open to work — available for freelance & full-time</div>
+            <a class="btn" href="mailto:pinakparmar61@gmail.com">Email me</a>
+          </div>
+        </div>
+
+        <div style="height:18px"></div>
+
+        <div class="card">
+          <h4 style="margin-top:0">Quick links</h4>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+            <a class="btn secondary" href="#projects">My work</a>
+            <a class="btn secondary" href="#about">About</a>
+            <a class="btn secondary" href="#contact">Contact</a>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <small>© <span id="year"></span> Pinak Parmar ❤️</small>
+    </footer>
+  </div>
+
+  <script>
+    // small helpers: smooth scroll and theme toggle
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href');
+        if(href.startsWith('#')){
+          e.preventDefault();
+          const el = document.querySelector(href);
+          if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+
+    // theme toggle: switch CSS variables for a light theme
+    const toggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const isDark = () => root.style.getPropertyValue('--bg') !== 'white';
+    toggle.addEventListener('click', ()=>{
+      if(isDark()){
+        root.style.setProperty('--bg','white');
+        root.style.setProperty('--card','#f8fafc');
+        root.style.setProperty('--muted','#475569');
+        root.style.setProperty('--accent','#7c3aed');
+        root.style.setProperty('--glass','rgba(2,6,23,0.02)');
+        root.style.setProperty('--text','#081122');
+        document.body.style.background = 'linear-gradient(180deg, #ffffff, #f3f4f6)';
+      } else {
+        root.style.setProperty('--bg','#0f1724');
+        root.style.setProperty('--card','#0b1220');
+        root.style.setProperty('--muted','#94a3b8');
+        root.style.setProperty('--accent','#7c3aed');
+        root.style.setProperty('--glass','rgba(255,255,255,0.04)');
+        root.style.setProperty('--text','#e6eef8');
+        document.body.style.background = 'linear-gradient(180deg, rgba(13,17,23,1), rgba(8,10,14,1))';
+      }
+    });
+
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
